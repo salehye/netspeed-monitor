@@ -15,6 +15,11 @@ from .format import fmt_bytes
 
 
 def default_data_dir():
+    if os.name == "nt":
+        base = os.environ.get("LOCALAPPDATA") or os.path.join(
+            os.path.expanduser("~"), "AppData", "Local"
+        )
+        return os.path.join(base, "netspeed-monitor")
     return os.path.join(os.path.expanduser("~"), ".local", "share", "netspeed-monitor")
 
 

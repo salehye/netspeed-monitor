@@ -7,9 +7,13 @@
 """
 
 import time
+import sys
 from collections import deque
 
-from .netinfo import list_physical
+if sys.platform == "win32":
+    from .windows_backend import list_interfaces as list_physical
+else:
+    from .netinfo import list_physical
 
 PROC_NET_DEV = "/proc/net/dev"
 
@@ -38,7 +42,11 @@ class NetMonitor(object):
     # ---- القراءة من النواة ----
     @staticmethod
     def _read_counters():
-        """{iface: (rx_bytes, tx_bytes)} من /proc/net/dev."""
+        """{iface: (rx_bytes, tx_bytes)} من مزود عدادات النظام."""
+        if sys.platform == "win32":
+            from .windows_backend import read_counters
+
+            return read_counters()
         counters = {}
         try:
             with open(PROC_NET_DEV, "r") as fh:

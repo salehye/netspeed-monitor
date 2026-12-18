@@ -3,7 +3,10 @@
 
 import sys
 
-from .app import main
-
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        from .qt_app import main
+    else:
+        from .app import main
+
     sys.exit(main(sys.argv[1:]))

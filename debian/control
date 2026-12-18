@@ -1,7 +1,7 @@
 Source: netspeed-monitor
 Section: net
 Priority: optional
-Maintainer: netspeed-monitor contributors <maintainers@example.invalid>
+Maintainer: Net Speed Monitor contributors <salehye@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
 Rules-Requires-Root: no

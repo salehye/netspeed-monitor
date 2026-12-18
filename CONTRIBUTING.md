@@ -3,9 +3,9 @@
 شكرًا لاهتمامك بالمساهمة في Net Speed Monitor. يُرجى فتح نقاش أو بلاغ قبل
 التغييرات الكبيرة، وإرفاق خطوات إعادة الإنتاج عند الإبلاغ عن مشكلة.
 
-## بيئة التطوير
+## بيئة تطوير Ubuntu
 
-على Ubuntu، ثبّت اعتماديات التطبيق وأدوات الاختبار والبناء:
+ثبّت اعتماديات التطبيق وأدوات الاختبار والبناء:
 
 ```bash
 sudo apt install python3 python3-pytest python3-gi python3-gi-cairo \
@@ -19,16 +19,31 @@ sudo apt install python3 python3-pytest python3-gi python3-gi-cairo \
 /usr/bin/python3 -m compileall -q netspeed_monitor
 ```
 
-للتأكد من بناء حزمة Ubuntu محليًا:
+لبناء حزمة Ubuntu محليًا:
 
 ```bash
 dpkg-buildpackage --build=binary --no-sign
 ```
 
+## تطوير نسخة Windows
+
+على Windows 10/11 ‏64-bit مع Python 3.12، ثبّت اعتماديات النسخة واختبرها:
+
+```powershell
+py -3.12 -m pip install -r windows-requirements.txt pytest
+py -3.12 -m pytest -q
+py -3.12 -m compileall -q netspeed_monitor
+```
+
+يُنتج سير عمل GitHub Actions مُثبّت Windows باستخدام PyInstaller وInno Setup.
+اختبر المُثبّت وميزات الشبكة والإقلاع التلقائي على Windows فعلي قبل إعلان دعم
+الإصدار.
+
 ## إرشادات طلبات الدمج
 
 - اجعل التغييرات مركزة، وأضف اختبارًا للسلوك الجديد أو المصحح متى أمكن.
 - لا ترفق ملفات البناء أو قواعد البيانات أو بيانات الشبكة الشخصية.
-- اذكر إصدار Ubuntu وبيئة سطح المكتب (GNOME/Wayland أو X11) عند وصف مشكلة.
-- لا تُعلن دعم Windows؛ التطبيق لا يدعمه حاليًا (التفاصيل في README.md).
+- اذكر إصدار النظام وبيئة سطح المكتب عند وصف مشكلة.
+- لا تعلن دعم Windows المستقر قبل اجتياز البناء واختبار المُثبّت على جهاز فعلي؛
+  راجع حالة الإصدار في README.md.
 - حافظ على التوافق مع الرخصة MIT، وتأكد من امتلاك حق نشر أي أصل بصري تضيفه.

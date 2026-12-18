@@ -23,6 +23,11 @@ DEFAULTS = {
 
 
 def default_config_path():
+    if os.name == "nt":
+        base = os.environ.get("APPDATA") or os.path.join(
+            os.path.expanduser("~"), "AppData", "Roaming"
+        )
+        return os.path.join(base, "netspeed-monitor", "config.json")
     return os.path.join(
         os.path.expanduser("~"), ".config", "netspeed-monitor", "config.json"
     )
