@@ -87,6 +87,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" \
             --title "Net Speed Monitor $GITHUB_REF_NAME (Preview)" \
             --prerelease \
             --notes "Ubuntu .deb and Windows installer for the initial preview. Windows requires validation on physical Windows 10/11 devices before stable support is claimed."
