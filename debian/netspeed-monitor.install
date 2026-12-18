@@ -1,0 +1,7 @@
+netspeed_monitor/*.py usr/lib/netspeed-monitor/netspeed_monitor
+data/icons/netspeed-monitor.svg usr/lib/netspeed-monitor/data/icons
+data/icons/netspeed-monitor.svg usr/share/icons/hicolor/scalable/apps
+data/netspeed-monitor.desktop usr/share/applications
+netmon usr/bin
+README.md usr/share/doc/netspeed-monitor
+LICENSE usr/share/doc/netspeed-monitor

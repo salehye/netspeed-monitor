@@ -1,0 +1,14 @@
+[Unit]
+Description=مراقب سرعة الشبكة (شريط علوي + عنصر عائم)
+Comment=Net Speed Monitor background service
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/netmon --background
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

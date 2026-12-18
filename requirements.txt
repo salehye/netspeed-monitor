@@ -1,0 +1,4 @@
+# Python runtime dependencies for pip-based installations.
+# On Ubuntu, prefer the distro packages documented in README.md.
+PyGObject>=3.42
+pycairo>=1.20

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+*.deb
+debian/.debhelper/
+debian/files
+debian/netspeed-monitor/
+debian/*.debhelper
+debian/*.substvars
+debian/debhelper-build-stamp
+debian/*.buildinfo
+debian/*.changes

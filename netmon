@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# مشغّل مراقب سرعة الشبكة من مجلد المصدر
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ ! -d "$DIR/netspeed_monitor" && -d /usr/lib/netspeed-monitor/netspeed_monitor ]]; then
+	DIR="/usr/lib/netspeed-monitor"
+fi
+export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m netspeed_monitor "$@"

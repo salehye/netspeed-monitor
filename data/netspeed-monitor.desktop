@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=مراقب سرعة الشبكة
+Comment=مراقبة سرعة الإنترنت واستخدام البيانات اليومي والشهري
+Exec=netmon
+Icon=netspeed-monitor
+Terminal=false
+Categories=Network;Monitor;Utility;
+StartupNotify=false
