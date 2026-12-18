@@ -44,7 +44,8 @@ chmod +x install.sh
 ### حزمة Ubuntu الجاهزة
 
 تُبنى حزمة `.deb` تلقائيًا بواسطة GitHub Actions عند كل تحديث، ويمكن تنزيلها من
-قسم **Actions → Ubuntu package → Artifacts**. بعد تنزيل الأرشيف وفكّه، ثبّت
+قسم **Releases** بعد نشر إصدار. ملفات الاختبار المؤقتة فقط تظهر تحت
+**Actions → Ubuntu package → Artifacts**. بعد تنزيل ملف `.deb` من الإصدار، ثبّت
 الحزمة عبر:
 
 ```bash
@@ -57,9 +58,9 @@ sudo apt install ./netspeed-monitor_*.deb
 
 ### Windows (نسخة أولية)
 
-يوفر سير العمل [Windows package](.github/workflows/windows-package.yml) مُثبّتًا
-لـ Windows 10/11 ‏64-bit. افتح **Actions → Windows package → Artifacts** في
-المستودع ونزّل الأثر، ثم شغّل مُثبّت `netspeed-monitor-setup`. لا يحتاج المستخدم
+يوفر [إصدار GitHub](https://github.com/salehye/netspeed-monitor/releases) مُثبّتًا
+لـ Windows 10/11 ‏64-bit. نزّل `netspeed-monitor-setup-*.exe` من الإصدار، ثم
+شغّله. لا يحتاج المستخدم
 النهائي إلى تثبيت Python. تُبنى هذه النسخة بواجهة Qt وعدادات الشبكة عبر psutil؛
 أما نسخة Ubuntu فتبقى على GTK واعتماديات النظام.
 تدعم الواجهة الحالية العنصر العائم والرسم والسجل والتصدير، لكن بعض تكاملات
@@ -75,6 +76,10 @@ GNOME وخفوت العنصر تلقائيًا خاصة بنسخة Linux ولي�
 قبل نشر المثبّت، راجع [إشعارات واعتماديات الطرف الثالث](THIRD_PARTY_NOTICES.md)
 والملفات التي يجمعها `tools/collect_windows_licenses.py`، وأرفق نصوص الرخصة
 والشفرة المصدرية أو معلومات إعادة الربط المطلوبة مع الإصدار.
+
+تُنشر ملفات التثبيت كأصول ضمن **GitHub Releases**. قسم **GitHub Packages** مخصص
+لسجلات الحاويات وحزم اللغات/مديري الحزم المدعومين، وليس لاستضافة ملفات `.deb` أو
+`.exe` العامة؛ لذلك سيبقى فارغًا ما لم يُضف المشروع نوع حزمة مناسبًا له لاحقًا.
 
 ## التثبيت اليدوي والاعتماديات
 
