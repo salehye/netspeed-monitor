@@ -48,8 +48,10 @@ chmod +x install.sh
 **Actions → Ubuntu package → Artifacts**. بعد تنزيل ملف `.deb` من الإصدار، ثبّت
 الحزمة عبر:
 
+[تنزيل حزمة Ubuntu 24.04 — الإصدار التجريبي v1.0.0](https://github.com/salehye/netspeed-monitor/releases/download/v1.0.0/netspeed-monitor_1.0.0-1_all.deb)
+
 ```bash
-sudo apt install ./netspeed-monitor_*.deb
+sudo apt install ./netspeed-monitor_1.0.0-1_all.deb
 ```
 
 يحصل هذا التثبيت على الاعتماديات من مستودعات Ubuntu، ويُدار التحديث والحذف عبر
@@ -58,24 +60,24 @@ sudo apt install ./netspeed-monitor_*.deb
 
 ### Windows (نسخة أولية)
 
-يوفر [إصدار GitHub](https://github.com/salehye/netspeed-monitor/releases) مُثبّتًا
-لـ Windows 10/11 ‏64-bit. نزّل `netspeed-monitor-setup-*.exe` من الإصدار، ثم
-شغّله. لا يحتاج المستخدم
-النهائي إلى تثبيت Python. تُبنى هذه النسخة بواجهة Qt وعدادات الشبكة عبر psutil؛
-أما نسخة Ubuntu فتبقى على GTK واعتماديات النظام.
+يتوفر [مُثبّت Windows 10/11 ‏64-bit — الإصدار التجريبي v1.0.0](https://github.com/salehye/netspeed-monitor/releases/download/v1.0.0/netspeed-monitor-setup-1.0.0.exe).
+نزّله وشغّله؛ لا يحتاج المستخدم النهائي إلى تثبيت Python. تُبنى هذه النسخة بواجهة
+Qt وعدادات الشبكة عبر psutil، بينما تبقى نسخة Ubuntu على GTK واعتماديات النظام.
 تدعم الواجهة الحالية العنصر العائم والرسم والسجل والتصدير، لكن بعض تكاملات
 GNOME وخفوت العنصر تلقائيًا خاصة بنسخة Linux وليست جزءًا من واجهة Windows بعد.
 
 هذه أول نسخة Windows وما زالت تحتاج اختبارًا على أجهزة Windows فعلية، خصوصًا
-سلوك محولات الشبكة وWi-Fi والإقلاع التلقائي والإشعارات. لا تُعدّ النسخة معتمدة
-قبل نجاح سير عمل Windows وتجربتها على Windows 10/11.
+سلوك محولات الشبكة وWi-Fi والإقلاع التلقائي والإشعارات. نجح البناء والاختبار
+الآليان على GitHub Actions، لكن لا تُعدّ النسخة مستقرة قبل تجربتها على Windows 10/11
+فعليًا.
 في نسخة Windows: النقر على العنصر العائم يفتح اللوحة، والسحب يغيّر موضعه، وعجلة
 الفأرة تبدّل الوحدات، والنقر بالزر الأيمن يفتح اللوحة مباشرة. تُرشّح الواجهات
 الفيزيائية عبر Windows PowerShell عند توفره؛ وإلا تُراقب المحولات النشطة غير
 الحلقية، وقد يشمل ذلك محول VPN أو محولًا افتراضيًا.
-قبل نشر المثبّت، راجع [إشعارات واعتماديات الطرف الثالث](THIRD_PARTY_NOTICES.md)
-والملفات التي يجمعها `tools/collect_windows_licenses.py`، وأرفق نصوص الرخصة
-والشفرة المصدرية أو معلومات إعادة الربط المطلوبة مع الإصدار.
+أُرفقت مع المثبّت رخصة المشروع وإشعارات واعتماديات الطرف الثالث. قبل كل إصدار،
+راجع [الإشعارات](THIRD_PARTY_NOTICES.md) والملفات التي يجمعها
+`tools/collect_windows_licenses.py`، وأرفق نصوص الرخصة والشفرة المصدرية أو معلومات
+إعادة الربط التي تتطلبها رخص الاعتماديات.
 
 تُنشر ملفات التثبيت كأصول ضمن **GitHub Releases**. قسم **GitHub Packages** مخصص
 لسجلات الحاويات وحزم اللغات/مديري الحزم المدعومين، وليس لاستضافة ملفات `.deb` أو
@@ -209,7 +211,8 @@ netspeed-monitor/
 ├── installer/windows.iss    # مُثبّت Windows عبر Inno Setup
 ├── windows_entry.py         # نقطة بناء PyInstaller لنسخة Windows
 ├── windows-requirements.txt # اعتماديات Qt وعدادات Windows
-├── .github/workflows/       # بناء Ubuntu وWindows
+├── tools/collect_windows_licenses.py
+├── .github/workflows/       # اختبارات وحزم Ubuntu وWindows ونشر الإصدارات
 ├── data/icons/netspeed-monitor.svg
 ├── screenshots/              # لقطات حقيقية من التطبيق
 └── netspeed_monitor/
@@ -247,24 +250,31 @@ MIT — انظر LICENSE.
 - **Ubuntu 24.04**: هدف البناء والتحقق الآلي الحالي. يتطلب سطح مكتب GTK؛ قد تختلف
   إتاحة أيقونة الشريط بين جلسات GNOME وWayland.
 - **Windows 10/11 ‏64-bit**: يتوفر مسار بناء ومُثبّت أولي باستخدام PySide6 وpsutil.
-  لم يتم التحقق من تشغيله على جهاز Windows فعلي في هذا التطوير؛ راجع القيود أعلاه
-  قبل الاعتماد عليه.
+  نجح البناء والاختبار الآلي على مشغّل Windows في GitHub Actions؛ لم يُختبر بعد
+  على أجهزة Windows فعلية، لذلك لا يزال إصدارًا تجريبيًا.
 - التثبيت من المصدر متاح لتوزيعات Linux الأخرى التي توفر الاعتماديات المذكورة،
   لكنه ليس هدف البناء الآلي الحالي.
 
 ## المساهمة والتحضير للنشر
 
-المشروع مرخّص وفق MIT. قبل نشر إصدار رسمي، أنشئ مستودعًا عامًا، راجع اسم صاحب
-حقوق النشر في LICENSE وحقوق استخدام الأيقونة ولقطات الشاشة، واستبدل عنوان البريد
-التمثيلي في `debian/control` و`debian/changelog` ببيانات الصيانة الفعلية. تُبنى
-حزمة Ubuntu محليًا باستخدام `dpkg-buildpackage --build=binary --no-sign` بعد
-تثبيت `debhelper` و`dpkg-dev` والاعتماديات اللازمة.
+المشروع مرخّص وفق MIT. قبل الإصدار المستقر، اختبر مُثبّت Windows على أجهزة فعلية،
+وراجع حقوق نشر الأيقونة ولقطات الشاشة ومتطلبات تراخيص Qt والاعتماديات. يُنشأ إصدار
+تجريبي جديد بإضافة وسم Git يبدأ بـ `v`؛ ويبني سير العمل
+[release.yml](.github/workflows/release.yml) حزمة Ubuntu ومُثبّت Windows ثم يرفعهما
+إلى GitHub Releases. لبناء حزمة Ubuntu محليًا، استخدم
+`dpkg-buildpackage --build=binary --no-sign` بعد تثبيت `build-essential` و`debhelper`
+و`dpkg-dev` والاعتماديات اللازمة.
 
 إرشادات إعداد بيئة التطوير وإرسال المساهمات موجودة في [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ### English quick start
+
+Download the [Ubuntu .deb](https://github.com/salehye/netspeed-monitor/releases/download/v1.0.0/netspeed-monitor_1.0.0-1_all.deb)
+or the [Windows installer](https://github.com/salehye/netspeed-monitor/releases/download/v1.0.0/netspeed-monitor-setup-1.0.0.exe)
+from the [v1.0.0 preview release](https://github.com/salehye/netspeed-monitor/releases/tag/v1.0.0).
+The Windows build is a preview and still needs testing on physical Windows devices.
 
 ```bash
 sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 \
